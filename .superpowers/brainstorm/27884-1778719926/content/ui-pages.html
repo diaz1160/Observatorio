@@ -1,0 +1,182 @@
+<h2>Observability UI — Page Map</h2>
+<p class="subtitle">Internal tool only (no auth, POC). Dense tables, no animations.</p>
+
+<div class="section" style="margin-top:1.5rem">
+  <!-- Nav mockup -->
+  <div class="mockup">
+    <div class="mockup-header">Global Nav (all pages)</div>
+    <div class="mockup-body" style="padding:0">
+      <div style="display:flex;align-items:center;gap:0;border-bottom:1px solid #30363d;background:#0d1117">
+        <span style="padding:0.6rem 1rem;font-size:12px;font-weight:600;color:#f0f6fc;border-right:1px solid #30363d;font-family:monospace">Observatorio Médico</span>
+        <a style="padding:0.6rem 1rem;font-size:12px;color:#58a6ff;text-decoration:none;border-right:1px solid #21262d">Runs</a>
+        <a style="padding:0.6rem 1rem;font-size:12px;color:#8b949e;text-decoration:none;border-right:1px solid #21262d">Sources</a>
+        <a style="padding:0.6rem 1rem;font-size:12px;color:#8b949e;text-decoration:none;border-right:1px solid #21262d">Candidates</a>
+        <a style="padding:0.6rem 1rem;font-size:12px;color:#8b949e;text-decoration:none;border-right:1px solid #21262d">Metrics</a>
+        <a style="padding:0.6rem 1rem;font-size:12px;color:#8b949e;text-decoration:none;border-right:1px solid #21262d">Logs</a>
+        <a style="padding:0.6rem 1rem;font-size:12px;color:#d2a8ff;text-decoration:none">⚙ Settings</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:1.5rem">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+
+    <!-- /runs -->
+    <div class="mockup">
+      <div class="mockup-header">/runs — Scout run history</div>
+      <div class="mockup-body" style="font-size:11px;font-family:monospace">
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem">
+          <div class="mock-input" style="font-size:11px;flex:1">Filter by source…</div>
+          <div class="mock-button" style="font-size:11px">Status ▾</div>
+          <div class="mock-button" style="font-size:11px;background:#238636;color:white;border:none">▶ Run Scout</div>
+        </div>
+        <div style="border:1px solid #30363d;border-radius:4px;overflow:hidden">
+          <div style="display:grid;grid-template-columns:1fr 2fr 60px 50px 50px;gap:0;background:#161b22;border-bottom:1px solid #30363d;padding:0.4rem 0.6rem;color:#8b949e;font-size:10px">
+            <span>TIME</span><span>SOURCE</span><span>STATUS</span><span>FOUND</span><span>NEW</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 2fr 60px 50px 50px;gap:0;padding:0.4rem 0.6rem;border-bottom:1px solid #21262d;color:#c9d1d9">
+            <span>06:02</span><span>PubMed RSS</span><span style="color:#3fb950">ok</span><span>14</span><span>3</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 2fr 60px 50px 50px;gap:0;padding:0.4rem 0.6rem;border-bottom:1px solid #21262d;color:#c9d1d9">
+            <span>06:03</span><span>FDA RSS</span><span style="color:#d29922">partial</span><span>2</span><span>2</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 2fr 60px 50px 50px;gap:0;padding:0.4rem 0.6rem;color:#c9d1d9">
+            <span>06:05</span><span>ISHRS Blog</span><span style="color:#f85149">error</span><span>0</span><span>0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- /sources -->
+    <div class="mockup">
+      <div class="mockup-header">/sources — Source health</div>
+      <div class="mockup-body" style="font-size:11px;font-family:monospace">
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem">
+          <div class="mock-input" style="font-size:11px;flex:1">Filter…</div>
+          <div class="mock-button" style="font-size:11px">Tier ▾</div>
+          <div class="mock-button" style="font-size:11px">Active only</div>
+        </div>
+        <div style="border:1px solid #30363d;border-radius:4px;overflow:hidden">
+          <div style="display:grid;grid-template-columns:2fr 40px 50px 50px 50px;gap:0;background:#161b22;border-bottom:1px solid #30363d;padding:0.4rem 0.6rem;color:#8b949e;font-size:10px">
+            <span>SOURCE</span><span>TIER</span><span>SUCCESS</span><span>AVG/RUN</span><span>YIELD</span>
+          </div>
+          <div style="display:grid;grid-template-columns:2fr 40px 50px 50px 50px;gap:0;padding:0.4rem 0.6rem;border-bottom:1px solid #21262d;color:#c9d1d9">
+            <span>PubMed RSS</span><span>1</span><span style="color:#3fb950">100%</span><span>12</span><span>68%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:2fr 40px 50px 50px 50px;gap:0;padding:0.4rem 0.6rem;color:#c9d1d9">
+            <span>FDA RSS</span><span>2</span><span style="color:#d29922">82%</span><span>3</span><span>91%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- /candidates -->
+    <div class="mockup">
+      <div class="mockup-header">/candidates — Queue</div>
+      <div class="mockup-body" style="font-size:11px;font-family:monospace">
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap">
+          <div class="mock-input" style="font-size:11px;flex:1">Search title…</div>
+          <div class="mock-button" style="font-size:11px">Bucket ▾</div>
+          <div class="mock-button" style="font-size:11px">Tier ▾</div>
+          <div class="mock-button" style="font-size:11px">In-scope ▾</div>
+        </div>
+        <div style="border:1px solid #30363d;border-radius:4px;overflow:hidden">
+          <div style="display:grid;grid-template-columns:3fr 40px 40px;gap:0;background:#161b22;border-bottom:1px solid #30363d;padding:0.4rem 0.6rem;color:#8b949e;font-size:10px">
+            <span>TITLE</span><span>BUCKET</span><span>TIER</span>
+          </div>
+          <div style="display:grid;grid-template-columns:3fr 40px 40px;gap:0;padding:0.4rem 0.6rem;border-bottom:1px solid #21262d;color:#c9d1d9;cursor:pointer">
+            <span style="color:#58a6ff">Artas iX FDA clearance…</span><span style="color:#3fb950">c</span><span>2</span>
+          </div>
+          <div style="display:grid;grid-template-columns:3fr 40px 40px;gap:0;padding:0.4rem 0.6rem;color:#c9d1d9;cursor:pointer">
+            <span style="color:#58a6ff">PRP complication rate…</span><span style="color:#f85149">d</span><span>1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- /candidates/[id] -->
+    <div class="mockup">
+      <div class="mockup-header">/candidates/[id] — Detail + override</div>
+      <div class="mockup-body" style="font-size:11px;font-family:monospace">
+        <div style="color:#f0f6fc;margin-bottom:0.4rem;font-weight:600">Artas iX FDA clearance update</div>
+        <div style="color:#8b949e;font-size:10px;margin-bottom:0.75rem">PubMed · 2026-05-10 · <a style="color:#58a6ff">source ↗</a></div>
+        <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:0.6rem;margin-bottom:0.75rem">
+          <div style="color:#8b949e;font-size:10px;margin-bottom:0.3rem">LLM CLASSIFICATION</div>
+          <div style="color:#3fb950">in_scope: true · bucket: c · score: 0.91</div>
+          <div style="color:#c9d1d9;font-size:10px;margin-top:0.3rem">Aprobación FDA de nueva versión de Artas…</div>
+        </div>
+        <div style="display:flex;gap:0.5rem">
+          <div class="mock-button" style="font-size:11px">Override bucket ▾</div>
+          <div class="mock-button" style="font-size:11px">Toggle in-scope</div>
+        </div>
+        <div class="mock-input" style="font-size:11px;margin-top:0.5rem" placeholder="Override comment…">Override comment…</div>
+      </div>
+    </div>
+
+    <!-- /metrics -->
+    <div class="mockup">
+      <div class="mockup-header">/metrics — Aggregates</div>
+      <div class="mockup-body" style="font-size:11px;font-family:monospace">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;margin-bottom:0.75rem">
+          <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:0.5rem;text-align:center">
+            <div style="color:#3fb950;font-size:16px;font-weight:700">147</div>
+            <div style="color:#8b949e;font-size:10px">candidates/day</div>
+          </div>
+          <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:0.5rem;text-align:center">
+            <div style="color:#58a6ff;font-size:16px;font-weight:700">63%</div>
+            <div style="color:#8b949e;font-size:10px">in-scope rate</div>
+          </div>
+          <div style="background:#161b22;border:1px solid #30363d;border-radius:4px;padding:0.5rem;text-align:center">
+            <div style="color:#ffa657;font-size:16px;font-weight:700">€0.18</div>
+            <div style="color:#8b949e;font-size:10px">LLM cost/day</div>
+          </div>
+        </div>
+        <div style="color:#8b949e;font-size:10px;margin-bottom:0.3rem">BUCKET DISTRIBUTION (in-scope)</div>
+        <div style="display:flex;gap:4px;height:16px;border-radius:3px;overflow:hidden">
+          <div style="flex:35;background:#58a6ff" title="b: 35%"></div>
+          <div style="flex:35;background:#3fb950" title="c: 35%"></div>
+          <div style="flex:30;background:#f85149" title="d: 30%"></div>
+        </div>
+        <div style="display:flex;gap:1rem;font-size:10px;color:#8b949e;margin-top:0.3rem">
+          <span>■ b 35%</span><span>■ c 35%</span><span>■ d 30%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- /settings NEW -->
+    <div class="mockup" style="border-color:#d2a8ff">
+      <div class="mockup-header" style="border-color:#d2a8ff;color:#d2a8ff">⚙ /settings — Digest Config (NEW)</div>
+      <div class="mockup-body" style="font-size:11px;font-family:monospace">
+        <div style="margin-bottom:0.75rem">
+          <div style="color:#8b949e;font-size:10px;margin-bottom:0.3rem">BUCKETS TO INCLUDE</div>
+          <div style="display:flex;gap:0.5rem">
+            <div style="background:#3fb950;color:white;padding:0.2rem 0.5rem;border-radius:3px;font-size:11px">✓ b competitive</div>
+            <div style="background:#3fb950;color:white;padding:0.2rem 0.5rem;border-radius:3px;font-size:11px">✓ c revenue</div>
+            <div style="background:#3fb950;color:white;padding:0.2rem 0.5rem;border-radius:3px;font-size:11px">✓ d risk</div>
+          </div>
+        </div>
+        <div style="margin-bottom:0.75rem">
+          <div style="color:#8b949e;font-size:10px;margin-bottom:0.3rem">SUBTOPICS (empty = all)</div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+            <div style="background:#161b22;border:1px solid #30363d;color:#c9d1d9;padding:0.2rem 0.5rem;border-radius:3px;font-size:10px">✓ devices</div>
+            <div style="background:#161b22;border:1px solid #30363d;color:#c9d1d9;padding:0.2rem 0.5rem;border-radius:3px;font-size:10px">✓ regulation</div>
+            <div style="background:#161b22;border:1px solid #30363d;color:#8b949e;padding:0.2rem 0.5rem;border-radius:3px;font-size:10px">○ pharmacology</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.75rem">
+          <div>
+            <div style="color:#8b949e;font-size:10px;margin-bottom:0.3rem">FREQUENCY</div>
+            <div class="mock-input" style="font-size:11px">weekly ▾</div>
+          </div>
+          <div>
+            <div style="color:#8b949e;font-size:10px;margin-bottom:0.3rem">CHANNEL</div>
+            <div class="mock-input" style="font-size:11px">email ▾</div>
+          </div>
+        </div>
+        <div class="mock-button" style="font-size:11px;background:#238636;color:white;border:none">Save config</div>
+      </div>
+    </div>
+
+  </div>
+</div>

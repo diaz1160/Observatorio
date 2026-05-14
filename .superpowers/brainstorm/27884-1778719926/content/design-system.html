@@ -1,0 +1,94 @@
+<h2>Design System — Observatorio Médico</h2>
+<p class="subtitle">Data-Dense Dashboard · Dark Mode Only · No animations (per spec)</p>
+
+<div class="section" style="margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+
+  <!-- Colors -->
+  <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:1.25rem">
+    <div class="label" style="color:#8b949e;margin-bottom:0.75rem">COLOR TOKENS</div>
+    <div style="display:flex;flex-direction:column;gap:0.4rem;font-family:monospace;font-size:11px">
+      <div style="display:flex;align-items:center;gap:0.5rem"><div style="width:16px;height:16px;border-radius:3px;background:#0d1117;border:1px solid #30363d"></div><span style="color:#c9d1d9">bg-base <span style="color:#8b949e">#0d1117</span></span></div>
+      <div style="display:flex;align-items:center;gap:0.5rem"><div style="width:16px;height:16px;border-radius:3px;background:#161b22"></div><span style="color:#c9d1d9">bg-surface <span style="color:#8b949e">#161b22</span></span></div>
+      <div style="display:flex;align-items:center;gap:0.5rem"><div style="width:16px;height:16px;border-radius:3px;background:#30363d"></div><span style="color:#c9d1d9">border <span style="color:#8b949e">#30363d</span></span></div>
+      <div style="display:flex;align-items:center;gap:0.5rem"><div style="width:16px;height:16px;border-radius:3px;background:#f0f6fc"></div><span style="color:#c9d1d9">text-primary <span style="color:#8b949e">#f0f6fc</span></span></div>
+      <div style="display:flex;align-items:center;gap:0.5rem"><div style="width:16px;height:16px;border-radius:3px;background:#c9d1d9"></div><span style="color:#c9d1d9">text-secondary <span style="color:#8b949e">#c9d1d9</span></span></div>
+      <div style="display:flex;align-items:center;gap:0.5rem"><div style="width:16px;height:16px;border-radius:3px;background:#8b949e"></div><span style="color:#c9d1d9">text-muted <span style="color:#8b949e">#8b949e</span></span></div>
+      <div style="display:flex;align-items:center;gap:0.5rem"><div style="width:16px;height:16px;border-radius:3px;background:#58a6ff"></div><span style="color:#c9d1d9">interactive <span style="color:#8b949e">#58a6ff</span></span></div>
+      <div style="display:flex;align-items:center;gap:0.5rem"><div style="width:16px;height:16px;border-radius:3px;background:#3fb950"></div><span style="color:#c9d1d9">status-ok <span style="color:#8b949e">#3fb950</span></span></div>
+      <div style="display:flex;align-items:center;gap:0.5rem"><div style="width:16px;height:16px;border-radius:3px;background:#d29922"></div><span style="color:#c9d1d9">status-warn <span style="color:#8b949e">#d29922</span></span></div>
+      <div style="display:flex;align-items:center;gap:0.5rem"><div style="width:16px;height:16px;border-radius:3px;background:#f85149"></div><span style="color:#c9d1d9">status-error <span style="color:#8b949e">#f85149</span></span></div>
+      <div style="display:flex;align-items:center;gap:0.5rem"><div style="width:16px;height:16px;border-radius:3px;background:#d2a8ff"></div><span style="color:#c9d1d9">accent-settings <span style="color:#8b949e">#d2a8ff</span></span></div>
+    </div>
+  </div>
+
+  <!-- Typography -->
+  <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:1.25rem">
+    <div class="label" style="color:#8b949e;margin-bottom:0.75rem">TYPOGRAPHY</div>
+    <div style="margin-bottom:1rem">
+      <div style="font-family:'Fira Code',monospace;font-size:18px;font-weight:600;color:#f0f6fc">Fira Code</div>
+      <div style="font-size:10px;color:#8b949e;margin-top:0.2rem">Headings, nav labels, metric values, status badges, monospace data</div>
+    </div>
+    <div style="margin-bottom:1rem">
+      <div style="font-family:'Fira Sans',sans-serif;font-size:15px;color:#c9d1d9">Fira Sans</div>
+      <div style="font-size:10px;color:#8b949e;margin-top:0.2rem">Body text, table cells, descriptions, labels</div>
+    </div>
+    <div style="font-family:monospace;font-size:10px;color:#8b949e;margin-top:0.75rem">
+      <div>Scale: 11px · 12px · 13px · 14px · 16px · 20px · 24px</div>
+      <div style="margin-top:0.3rem">Table row height: 36px · Card padding: 12px · Grid gap: 8px</div>
+      <div style="margin-top:0.3rem">Numbers: tabular-nums (font-variant-numeric)</div>
+    </div>
+  </div>
+
+  <!-- Component Standards -->
+  <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:1.25rem">
+    <div class="label" style="color:#8b949e;margin-bottom:0.75rem">COMPONENT STANDARDS</div>
+    <div style="font-size:11px;color:#c9d1d9;display:flex;flex-direction:column;gap:0.4rem">
+      <div>✓ <span style="color:#3fb950">Status</span> = badge with icon + text (never color-only)</div>
+      <div>✓ <span style="color:#58a6ff">Icons</span> = Lucide SVG, 14–16px, stroke-width 1.5</div>
+      <div>✓ Tables = sticky header, hover row highlight, sortable cols</div>
+      <div>✓ Focus ring = 2px #58a6ff offset 2px (keyboard nav)</div>
+      <div>✓ Empty state = helpful message + action on every table</div>
+      <div>✓ Loading = skeleton shimmer for tables (not spinners)</div>
+      <div>✓ Min touch target = 44×44px (all buttons)</div>
+      <div>✓ Animations = none (per REQUISITOS_v1 spec)</div>
+      <div>✓ Candidates table = virtual scroll (10k+ rows)</div>
+      <div>✓ Error state = icon + text + retry action</div>
+    </div>
+  </div>
+
+  <!-- i18n -->
+  <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:1.25rem">
+    <div class="label" style="color:#8b949e;margin-bottom:0.75rem">INTERNATIONALISATION (next-intl)</div>
+    <div style="font-family:monospace;font-size:11px;color:#c9d1d9">
+      <div style="color:#8b949e;margin-bottom:0.5rem">Supported locales: es (default) · en</div>
+      <div style="margin-bottom:0.5rem">
+        <span style="color:#d2a8ff">Routing:</span> cookie-based detection<br>
+        <span style="color:#d2a8ff">Toggle:</span> nav icon → switches locale + saves cookie<br>
+        <span style="color:#d2a8ff">Files:</span> messages/es.json · messages/en.json
+      </div>
+      <div style="color:#8b949e">
+        Raw data (titles, LLM reasons) = source language, not translated.<br>
+        UI chrome, labels, status text = translated.
+      </div>
+      <div style="margin-top:0.5rem">
+        <span style="color:#d2a8ff">digest_config.language:</span> 'es' | 'en'<br>
+        <span style="color:#8b949e">Used in Phase 2 for email delivery language.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section" style="margin-top:1.5rem">
+  <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:1.25rem">
+    <div class="label" style="color:#8b949e;margin-bottom:0.75rem">STATUS BADGE — always icon + color + text</div>
+    <div style="display:flex;gap:0.75rem;align-items:center;font-family:monospace;font-size:12px">
+      <div style="display:flex;align-items:center;gap:0.3rem;background:#1a2e1a;border:1px solid #3fb950;border-radius:4px;padding:0.2rem 0.5rem;color:#3fb950">● ok</div>
+      <div style="display:flex;align-items:center;gap:0.3rem;background:#2e2316;border:1px solid #d29922;border-radius:4px;padding:0.2rem 0.5rem;color:#d29922">◐ partial</div>
+      <div style="display:flex;align-items:center;gap:0.3rem;background:#2e1b1b;border:1px solid #f85149;border-radius:4px;padding:0.2rem 0.5rem;color:#f85149">✕ error</div>
+      <div style="display:flex;align-items:center;gap:0.3rem;background:#1a2234;border:1px solid #58a6ff;border-radius:4px;padding:0.2rem 0.5rem;color:#58a6ff">b competitive</div>
+      <div style="display:flex;align-items:center;gap:0.3rem;background:#1a2e1a;border:1px solid #3fb950;border-radius:4px;padding:0.2rem 0.5rem;color:#3fb950">c revenue</div>
+      <div style="display:flex;align-items:center;gap:0.3rem;background:#2e1b1b;border:1px solid #f85149;border-radius:4px;padding:0.2rem 0.5rem;color:#f85149">d risk</div>
+    </div>
+  </div>
+</div>

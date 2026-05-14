@@ -1,0 +1,72 @@
+<h2>Worker Architecture</h2>
+<p class="subtitle">Two standalone Node scripts + Next.js UI — Approach B</p>
+
+<div class="section" style="margin-top:2rem">
+  <div style="font-family:monospace;font-size:13px;line-height:1.7;background:#0d1117;color:#c9d1d9;padding:1.5rem 2rem;border-radius:8px;border:1px solid #30363d">
+    <div style="color:#8b949e;margin-bottom:0.5rem">── PROCESS 1: Next.js Web Server ──────────────────────────────</div>
+    <div style="margin-left:1rem">
+      <span style="color:#58a6ff">next dev</span> / <span style="color:#58a6ff">next start</span><br>
+      <span style="color:#8b949e">├─</span> <span style="color:#79c0ff">UI pages</span>  /runs  /sources  /candidates  /metrics  /logs  /settings<br>
+      <span style="color:#8b949e">└─</span> <span style="color:#79c0ff">API routes</span>  POST /api/trigger/scout  POST /api/trigger/classify
+    </div>
+    <br>
+    <div style="color:#8b949e;margin-bottom:0.5rem">── PROCESS 2: Scout Worker ────────────────────────────────────</div>
+    <div style="margin-left:1rem">
+      <span style="color:#58a6ff">tsx src/workers/scout.ts</span><br>
+      <span style="color:#8b949e">├─</span> Reads <span style="color:#ffa657">sources</span> table (active only)<br>
+      <span style="color:#8b949e">├─</span> Fetches RSS / API / scrape per source type<br>
+      <span style="color:#8b949e">├─</span> Inserts into <span style="color:#ffa657">candidates</span> (ON CONFLICT DO NOTHING)<br>
+      <span style="color:#8b949e">└─</span> Writes <span style="color:#ffa657">source_runs</span> record (ok | partial | error)
+    </div>
+    <br>
+    <div style="color:#8b949e;margin-bottom:0.5rem">── PROCESS 3: Classifier Worker ───────────────────────────────</div>
+    <div style="margin-left:1rem">
+      <span style="color:#58a6ff">tsx src/workers/classify.ts</span><br>
+      <span style="color:#8b949e">├─</span> SELECT unclassified candidates (FOR UPDATE SKIP LOCKED)<br>
+      <span style="color:#8b949e">├─</span> Calls <span style="color:#3fb950">lib/llm.ts</span> → Claude Haiku 4.5 (Sonnet on ambiguous)<br>
+      <span style="color:#8b949e">├─</span> Validates JSON output with Zod<br>
+      <span style="color:#8b949e">└─</span> Inserts into <span style="color:#ffa657">classifications</span> (versioned, idempotent)
+    </div>
+    <br>
+    <div style="color:#8b949e;margin-bottom:0.5rem">── SCHEDULING ──────────────────────────────────────────────────</div>
+    <div style="margin-left:1rem">
+      <span style="color:#d2a8ff">node-cron</span> inside a lightweight <span style="color:#58a6ff">src/scheduler.ts</span> process<br>
+      <span style="color:#8b949e">├─</span> <span style="color:#d2a8ff">0 6 * * *</span>   → spawn scout (daily 6am)<br>
+      <span style="color:#8b949e">└─</span> <span style="color:#d2a8ff">30 6 * * *</span>  → spawn classify (30min after scout)<br>
+      <span style="color:#8b949e">Manual triggers:</span> UI buttons → POST /api/trigger/* → spawn worker
+    </div>
+    <br>
+    <div style="color:#8b949e;margin-bottom:0.5rem">── SHARED ──────────────────────────────────────────────────────</div>
+    <div style="margin-left:1rem">
+      <span style="color:#3fb950">lib/db.ts</span>      Drizzle + postgres connection pool<br>
+      <span style="color:#3fb950">lib/llm.ts</span>     Anthropic SDK wrapper (prompts, retry, cost logging)<br>
+      <span style="color:#3fb950">lib/logger.ts</span>  pino → stdout + audit_logs table
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:1.5rem">
+  <div style="display:flex;gap:1rem;flex-wrap:wrap">
+    <div style="flex:1;min-width:200px;background:#161b22;border:1px solid #30363d;border-radius:6px;padding:1rem">
+      <div class="label" style="color:#3fb950">dev startup</div>
+      <div style="font-family:monospace;font-size:12px;color:#c9d1d9;margin-top:0.5rem">
+        pnpm dev          # Next.js<br>
+        tsx src/scheduler.ts  # cron
+      </div>
+    </div>
+    <div style="flex:1;min-width:200px;background:#161b22;border:1px solid #30363d;border-radius:6px;padding:1rem">
+      <div class="label" style="color:#ffa657">manual run</div>
+      <div style="font-family:monospace;font-size:12px;color:#c9d1d9;margin-top:0.5rem">
+        tsx src/workers/scout.ts<br>
+        tsx src/workers/classify.ts
+      </div>
+    </div>
+    <div style="flex:1;min-width:200px;background:#161b22;border:1px solid #30363d;border-radius:6px;padding:1rem">
+      <div class="label" style="color:#58a6ff">data flow</div>
+      <div style="font-family:monospace;font-size:12px;color:#c9d1d9;margin-top:0.5rem">
+        sources → candidates<br>
+        candidates → classifications
+      </div>
+    </div>
+  </div>
+</div>

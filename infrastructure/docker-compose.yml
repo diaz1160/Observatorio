@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: observatorio-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: observatorio
+      POSTGRES_PASSWORD: devpassword
+      POSTGRES_DB: observatorio_medico
+    ports:
+      - "5432:5432"
+    volumes:
+      - observatorio_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U observatorio -d observatorio_medico"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  observatorio_pgdata:
